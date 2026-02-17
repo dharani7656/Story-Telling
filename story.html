@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Burden of Suffering</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(180deg,#1a1a1a,#000);
+    color: #fff;
+}
+
+/* Title */
+.header {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 2em;
+    color: #f4d03f;
+    letter-spacing: 1px;
+}
+
+/* Chat container */
+.chat {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Message */
+.message {
+    display: flex;
+    margin: 25px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Alignment */
+.left { justify-content: flex-start; }
+.right { justify-content: flex-end; }
+
+/* Bubble */
+.bubble {
+    max-width: 70%;
+    padding: 16px 20px;
+    border-radius: 18px;
+    line-height: 1.7;
+    font-size: 1.08em;
+}
+
+/* Speaker styles */
+.left .bubble {
+    background: #2e8b57;
+    border-bottom-left-radius: 4px;
+}
+
+.right .bubble {
+    background: #8b4513;
+    border-bottom-right-radius: 4px;
+}
+
+/* Name */
+.name {
+    font-size: 0.75em;
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+
+/* Typing indicator */
+.typing span {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    margin: 0 2px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.2s infinite;
+}
+
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+
+@keyframes bounce {
+    0%,80%,100%{transform:scale(0);}
+    40%{transform:scale(1);}
+}
+
+/* Moral Ending */
+.moral {
+    text-align: center;
+    margin: 60px 20px;
+    font-size: 1.4em;
+    color: #f7dc6f;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* Replay Button */
+.controls {
+    text-align: center;
+    margin: 30px;
+}
+
+button {
+    background: #f4d03f;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">The Burden of Suffering</div>
+<div class="chat" id="chat"></div>
+
+<div class="controls">
+    <button onclick="startStory()">Replay</button>
+</div>
+
+<script>
+const story = [
+{side:"left", name:"Normal Person", text:"You always say we carry our own suffering. But how?"},
+
+{side:"right", name:"Philosopher", text:"Let me tell you a story."},
+
+{side:"right", name:"Philosopher", text:"There was once a man who left his wife and the world to become a sadhu."},
+
+{side:"right", name:"Philosopher", text:"He lived in isolation for twenty years, meditating, praying, and renouncing everything."},
+
+{side:"right", name:"Philosopher", text:"One day, he heard that his wife had died."},
+
+{side:"right", name:"Philosopher", text:"Instead of peace, anger came out of him. He said, 'So many years, and still this bitterness remains.'"},
+
+
+{side:"left", name:"Normal Person", text:"After twenty years of renunciation… he still felt that?"},
+
+{side:"right", name:"Philosopher", text:"Yes. Because he left the world, but he never faced his pain."},
+
+{side:"right", name:"Philosopher", text:"He escaped the situation, not the emotion."},
+
+
+{side:"left", name:"Normal Person", text:"So his suffering followed him?"},
+
+{side:"right", name:"Philosopher", text:"Exactly. What you suppress does not disappear."},
+
+{side:"right", name:"Philosopher", text:"Ignored pain becomes a seed. With time, it grows roots inside you."},
+
+
+{side:"left", name:"Normal Person", text:"Then what should he have done?"},
+
+{side:"right", name:"Philosopher", text:"He should have faced the hurt, understood it, and let it dissolve through awareness."},
+
+{side:"right", name:"Philosopher", text:"Running away is not liberation. Feeling and understanding is."},
+
+
+{side:"left", name:"Normal Person", text:"Is that what karma means?"},
+
+{side:"right", name:"Philosopher", text:"Yes. Karma Phala is not punishment from outside."},
+
+{side:"right", name:"Philosopher", text:"It is the fruit of what we carry within."},
+
+{side:"right", name:"Philosopher", text:"If you avoid your suffering, you nurture it."},
+
+{side:"right", name:"Philosopher", text:"If you face it consciously, you free yourself."}
+];
+
+const chat = document.getElementById("chat");
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+async function showTyping(side,name){
+    const row = document.createElement("div");
+    row.className = "message "+side;
+    row.innerHTML =
+    `<div class="bubble">
+        <div class="name">${name}</div>
+        <div class="typing"><span></span><span></span><span></span></div>
+     </div>`;
+    chat.appendChild(row);
+    row.scrollIntoView({behavior:"smooth",block:"end"});
+    await sleep(1200);
+    return row;
+}
+
+async function addMessage(line){
+    const row = await showTyping(line.side,line.name);
+    row.querySelector(".bubble").innerHTML =
+        `<div class="name">${line.name}</div>${line.text}`;
+    row.scrollIntoView({behavior:"smooth",block:"end"});
+
+    // Longer pause for philosophical weight
+    await sleep(line.side==="right" ? 2600 : 2000);
+}
+
+async function startStory(){
+    chat.innerHTML="";
+
+    for(const line of story){
+        await addMessage(line);
+    }
+
+    const moral = document.createElement("div");
+    moral.className="moral";
+    moral.innerHTML = `
+    You cannot leave your pain behind by escaping life.<br>
+    You must understand it, live through it, and release it—only then does it end.
+    `;
+    chat.appendChild(moral);
+
+    await sleep(300);
+    moral.style.opacity=1;
+}
+
+startStory();
+</script>
+
+</body>
+</html>
